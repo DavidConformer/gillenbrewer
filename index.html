@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GBS report notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1d23);--ink:light-dark(#16262d,#e8f0f2);--soft:light-dark(#5a6b72,#a7b8be);--deep:light-dark(#1f4e5f,#16404e);--sun:#f2b134;--line:light-dark(#d5dfe3,#2c4550);--card:light-dark(#f3f7f8,#15282f);--ok:light-dark(#1d7a52,#5fd39d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:28px 0 30px}
+header h1{font-size:clamp(30px,5vw,44px)}
+header p{margin:10px 0 0;max-width:62ch;color:#dbe9ee}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.logo{width:118px;height:auto;flex:none}.brand h1{border-left:2px solid #ffffff55;padding-left:22px}
+.teamlink{background:transparent;border:2px solid #ffffff66;color:#fff;border-radius:999px;padding:8px 18px;min-height:44px}
+</style>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand"><svg class="logo" role="img" aria-label="The Gillen Brewer School" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 134" fill="none">
+  <path d="M132.503 112.97C132.405 119.268 130.935 124.419 126.862 128.333C121.032 133.945 114.063 135.054 106.739 132.444C99.6044 129.902 95.8635 124.155 94.8302 116.552C94.0458 110.768 95.064 105.3 98.6993 100.691C103.979 93.9938 110.986 91.8744 118.882 93.9561C126.44 95.9472 130.512 101.664 132.111 109.365C132.398 110.753 132.428 112.201 132.511 112.97H132.503ZM125.135 115.828C125.135 110.451 123.973 106.808 121.861 103.987C117.185 97.7498 107.78 98.1269 103.934 104.704C100.698 110.232 101.565 118.83 105.842 123.559C110.284 128.484 118.083 128.492 122.208 123.529C124.396 120.889 125.105 117.699 125.127 115.828H125.135Z" fill="#BDE6FF"></path>
+  <path d="M156.256 133.658C144.656 133.673 136.842 125.822 136.269 114.742C135.756 104.953 141.02 96.8447 149.664 94.1145C161.098 90.5093 172.26 97.8931 173.859 110.149C174.508 115.127 173.98 119.946 171.498 124.351C167.848 130.83 162.116 133.492 156.256 133.658ZM143.66 110.866C143.66 117.231 145.251 121.364 147.959 124.087C152.439 128.582 161.595 128.733 165.223 121.462C167.969 115.972 166.996 107.796 162.923 103.286C158.473 98.3456 151.293 98.2023 146.835 103.052C144.414 105.677 143.69 108.988 143.668 110.866H143.66Z" fill="#BDE6FF"></path>
+  <path d="M181.386 26.7476V1.01365H188.084C188.107 1.42093 188.137 1.82067 188.137 2.2204C188.137 14.0541 188.129 25.8803 188.159 37.7064C188.159 38.5662 187.925 38.9584 187.058 39.1847C183.777 40.0596 183.83 40.0521 181.583 37.533C174.485 29.6061 167.358 21.7094 160.246 13.8128C160.17 13.7298 160.072 13.677 159.838 13.4884V39.3582H153.148V1.51144C154.408 1.15695 155.683 0.757217 156.98 0.463071C157.274 0.395192 157.772 0.629002 157.998 0.877894C162.84 6.23285 167.66 11.6029 172.487 16.9729C175.255 20.0501 178.03 23.1274 180.806 26.2046C180.926 26.3328 181.07 26.4459 181.401 26.7401L181.386 26.7476Z" fill="white"></path>
+  <path d="M38.8452 5.21456C37.3896 6.95681 35.9867 8.63118 34.5311 10.3659C33.6713 9.77005 32.8869 9.17421 32.0497 8.66889C26.9814 5.60675 18.7755 5.6143 14.3406 8.84236C10.4564 11.6631 8.66138 15.7058 8.72171 20.2537C8.81222 27.3886 13.6543 32.7813 20.3744 34.0936C23.3008 34.6668 28.2786 34.516 31.0391 33.264C31.6726 32.9774 31.9592 32.6304 31.9441 31.9064C31.8989 29.5457 31.929 27.1774 31.929 24.6659H23.4667C23.6703 22.803 23.8514 21.0909 24.0475 19.3109H39.0715C39.1017 19.6428 39.1469 19.9294 39.1469 20.2235C39.1469 25.1938 39.162 30.1717 39.1243 35.142C39.1243 35.587 38.8679 36.2205 38.5134 36.4317C30.5262 41.2361 20.0275 41.93 11.5953 37.9779C4.9657 34.8705 1.80552 29.1233 1.27003 22.0865C0.681737 14.3557 3.3743 7.96746 10.0416 3.45723C17.4103 -1.51307 31.0315 -1.06808 37.9703 4.43018C38.2645 4.66398 38.5285 4.92042 38.8528 5.21456H38.8452Z" fill="white"></path>
+  <path d="M20.7305 65.0618C22.0805 65.7783 23.4381 66.3289 24.5996 67.1661C30.0828 71.1333 29.8037 79.9275 24.1245 83.6231C21.5149 85.3201 18.5885 86.1196 15.5943 86.1573C11.167 86.2177 6.73217 85.8632 2.3049 85.6822C2.16915 85.6822 2.02584 85.6067 1.875 85.5615V47.6243C7.19225 47.2622 12.4567 46.3647 17.7061 47.6393C19.1617 47.9938 20.5947 48.6047 21.9071 49.3439C26.9151 52.1571 28.0162 60.6647 21.6657 64.4961C21.3489 64.6847 21.0322 64.8733 20.7305 65.0543V65.0618ZM8.73086 80.8703C11.5818 81.1116 14.3347 81.4133 17.0574 80.6063C19.0259 80.0255 20.4816 78.8866 20.9643 76.7296C21.6733 73.5769 19.8254 70.3263 16.6652 69.3156C14.0707 68.4935 11.4159 68.9611 8.73086 68.8555V80.8703ZM8.72331 63.7646H12.8036C15.9864 63.7646 17.8946 62.2787 18.7318 59.1563C19.388 56.69 18.5055 54.4047 16.2881 53.2206C13.8973 51.9384 11.3329 52.0968 8.73086 52.4135V63.7721L8.72331 63.7646Z" fill="white"></path>
+  <path d="M90.7574 132.655H84.0297V115.783H68.1534V132.625H61.4258V94.318H68.0705V109.855H83.9694V94.3331H90.7574V132.655Z" fill="#BDE6FF"></path>
+  <path d="M136.238 85.9312V47.5188H157.386V53.2735H143.094V62.9501H156.089V68.6596C155.674 68.6822 155.244 68.7275 154.822 68.735C151.232 68.735 147.634 68.7652 144.044 68.7199C143.215 68.7124 142.958 68.9613 142.973 69.806C143.018 72.8606 142.988 75.9076 142.996 78.9622C142.996 79.2488 143.041 79.543 143.079 79.9502H160.003C159.747 81.9037 159.536 83.7213 159.234 85.5239C159.204 85.7049 158.668 85.9086 158.359 85.9161C156.029 85.9463 153.691 85.9312 151.36 85.9312H136.23H136.238Z" fill="white"></path>
+  <path d="M121.387 0.990936H146.849V6.81351H128.597V16.5354H145.522V22.2071H128.605V33.4827H149.67C149.391 35.4286 149.172 37.2086 148.84 38.9734C148.795 39.1922 148.146 39.4335 147.769 39.4335C143.387 39.4637 135.845 39.4561 131.463 39.4561H121.387V0.983398V0.990936Z" fill="white"></path>
+  <path d="M62.6792 85.7728V47.5188H83.8199V53.2886H69.4822V62.9954H82.5453V68.7199H69.4898V79.9578H86.4371C86.1731 81.8886 85.9468 83.6987 85.6602 85.5013C85.63 85.6748 85.2379 85.9086 85.0116 85.9086C77.6806 85.9237 70.3496 85.9086 63.0185 85.901C62.913 85.901 62.8149 85.8256 62.6641 85.7728H62.6792Z" fill="white"></path>
+  <path d="M57.1955 96.89C56.1019 98.7982 55.0385 100.669 53.9147 102.63C53.5527 102.411 53.251 102.23 52.9493 102.049C50.1436 100.276 47.1041 99.5373 43.8609 100.012C39.2828 100.684 36.2509 103.429 34.7952 107.924C33.2792 112.6 33.6262 117.163 36.2131 121.364C39.6901 127.014 47.1116 128.575 53.1605 125.06C53.6582 124.773 54.156 124.464 54.7443 124.11C55.672 125.965 56.5771 127.76 57.4671 129.533C51.0185 134.955 39.2225 135.566 32.1027 128.198C25.1714 121.033 24.7792 107.713 31.175 99.9597C38.4004 91.1806 50.8676 92.0705 57.1955 96.89Z" fill="#BDE6FF"></path>
+  <path d="M21.1444 102.547C20.1337 101.875 19.2664 101.227 18.3236 100.691C16.3551 99.575 14.281 98.9037 12.0108 99.4241C10.1705 99.8465 8.89587 100.985 8.45842 102.939C8.02851 104.862 8.67714 106.491 10.1856 107.592C11.5055 108.558 12.9687 109.304 14.3866 110.111C16.242 111.175 18.1878 112.095 19.9829 113.264C26.5371 117.54 25.7753 128.167 18.58 131.976C14.2659 134.262 9.80847 134.103 5.37366 132.519C3.65404 131.908 2.08526 130.86 0.471231 129.955C0.229881 129.819 -0.0340921 129.359 0.00361891 129.095C0.28268 127.059 0.629618 125.022 0.984101 122.812C1.70815 123.416 2.30398 123.921 2.9149 124.411C5.50187 126.47 8.34528 127.79 11.6714 127.685C14.8768 127.579 16.9585 125.279 16.8303 122.021C16.7624 120.399 15.9629 119.177 14.7184 118.415C12.5463 117.096 10.2836 115.942 8.05114 114.727C5.99212 113.603 4.03115 112.336 2.72635 110.247C-1.07492 104.161 2.13806 95.736 8.99391 93.858C13.836 92.5306 18.3236 93.4809 22.4794 96.362C23.0073 96.7316 23.2034 97.0559 22.9243 97.7347C22.2983 99.2808 21.7628 100.872 21.1595 102.532L21.1444 102.547Z" fill="#BDE6FF"></path>
+  <path d="M64.1663 33.3167H85.3749C85.1034 35.2852 84.8772 37.1406 84.5378 38.9733C84.4925 39.192 83.8288 39.4334 83.4592 39.4334C77.9233 39.4636 68.1561 39.4485 62.6277 39.456H56.9258V1.021H64.1738V33.3167H64.1663Z" fill="white"></path>
+  <path d="M116.849 39.4032H89.2969V1.021H96.4393V33.2563H117.761C117.444 35.3983 117.15 37.3744 116.856 39.3957L116.849 39.4032Z" fill="white"></path>
+  <path d="M177.676 132.64V94.303H184.343V126.561H200.001C199.805 128.673 199.624 130.634 199.443 132.64H177.676Z" fill="#BDE6FF"></path>
+  <path d="M51.5414 1.01343V39.3957H44.4141V1.01343H51.5414Z" fill="white"></path>
+  <path d="M132.498 47.6621C130.733 47.6621 128.297 47.6696 126.532 47.6545C126.253 47.6545 126.004 47.8355 125.936 48.107C125.152 51.1541 124.36 54.1936 123.568 57.2406C122.452 61.5095 121.32 65.7784 120.204 70.0473C119.744 71.7971 119.729 72.1516 119.148 73.9315L114.465 59.2469L112.775 53.8467C112.594 53.4092 112.164 53.1151 111.689 53.1151H108.091C107.616 53.1151 107.186 53.4017 107.005 53.8467L105.21 59.2469L100.632 73.9315C100.051 72.1516 100.036 71.8046 99.5763 70.0473C98.46 65.7784 97.3287 61.5095 96.2125 57.2406C95.413 54.2011 94.621 51.1541 93.8442 48.107C93.7763 47.8355 93.5274 47.647 93.2484 47.6545C91.4835 47.6696 89.4094 47.6621 87.6445 47.6621H86.4453C86.4755 47.8506 86.4755 47.9788 86.5132 48.107C87.5691 52.1346 88.6326 56.1546 89.6885 60.1821C90.8952 64.7753 92.102 69.361 93.3163 73.9541C94.3194 77.7705 95.3376 81.5793 96.3331 85.4032C96.4915 85.999 96.7706 86.0066 97.9472 85.8029C99.3877 85.554 100.127 85.6144 101.567 85.8784C102.307 86.0141 102.518 85.8557 102.699 85.4107C104.765 80.2821 106.847 72.2722 108.921 67.1511C109.223 66.4119 109.54 65.6728 109.886 64.8356C109.886 64.8432 109.894 64.8583 109.902 64.8658C109.902 64.8583 109.909 64.8432 109.917 64.8356C110.264 65.6653 110.58 66.4044 110.882 67.1511C112.964 72.2722 115.038 80.2821 117.104 85.4107C117.285 85.8557 117.497 86.0141 118.236 85.8784C119.669 85.6144 120.777 85.554 122.218 85.8029C123.395 86.0066 123.674 85.999 123.832 85.4032C124.828 81.5868 125.846 77.7705 126.849 73.9541C128.056 69.361 129.262 64.7753 130.477 60.1821C131.533 56.1546 132.596 52.1346 133.652 48.107C133.682 47.9788 133.69 47.8431 133.72 47.6621H132.521H132.498Z" fill="white"></path>
+  <path d="M50.2355 69.1422C50.8841 68.7802 51.4121 68.5011 51.9249 68.1919C57.3025 64.9789 58.8562 57.2104 55.1228 52.1798C53.4032 49.8568 50.9595 48.65 48.2594 47.9034C43.8548 46.6891 39.3747 47.0737 34.8946 47.3453C33.7407 47.4131 32.5867 47.5564 31.4102 47.6696V85.9236H38.3263V84.6263C38.3263 80.5234 38.349 76.4204 38.3113 72.3175C38.3037 71.4727 38.5677 71.1937 39.4049 71.2389C40.5664 71.3068 41.743 71.1937 42.9045 71.2917C43.3419 71.3294 43.9076 71.6311 44.1414 71.9856C46.3286 75.3645 48.4555 78.7887 50.6126 82.1902C51.397 83.4347 51.9551 85.1241 53.0864 85.7426C54.2555 86.3837 56.0053 85.9839 57.5061 86.0065C58.6903 86.0216 59.8744 86.0065 61.2999 86.0065C57.5212 80.2594 53.9161 74.7611 50.2355 69.1573V69.1422ZM50.0846 58.6435C50.0846 58.7868 50.0545 59.3147 50.0469 59.458C50.0318 59.6843 50.0243 59.903 49.9866 60.1444C49.9866 60.167 49.979 60.1896 49.9715 60.2122C49.6698 62.3995 48.6893 63.9607 47.1281 64.8205C46.8415 64.994 46.5323 65.1222 46.1929 65.2278C45.3104 65.5295 44.3073 65.6803 43.176 65.6502C40.1214 65.5521 38.4018 65.4842 38.4018 65.4842V52.8812C41.2075 52.8058 43.9905 52.4966 46.6228 53.7109C48.9684 54.7894 50.1601 56.3808 50.0846 59.0432C50.0846 59.0507 50.0846 58.651 50.0846 58.6585V58.6435Z" fill="white"></path>
+  <path d="M181.927 69.1422C182.576 68.7802 183.103 68.5011 183.616 68.1919C188.994 64.9789 190.548 57.2104 186.814 52.1798C185.095 49.8568 182.651 48.65 179.951 47.9034C175.546 46.6891 171.066 47.0737 166.586 47.3453C165.432 47.4131 164.278 47.5564 163.102 47.6696V85.9236H170.018V84.6263C170.018 80.5234 170.04 76.4204 170.003 72.3175C169.995 71.4727 170.259 71.1937 171.096 71.2389C172.258 71.3068 173.434 71.1937 174.596 71.2917C175.033 71.3294 175.599 71.6311 175.833 71.9856C178.02 75.3645 180.147 78.7887 182.304 82.1902C183.088 83.4347 183.646 85.1241 184.778 85.7426C185.947 86.3837 187.697 85.9839 189.198 86.0065C190.382 86.0216 191.566 86.0065 192.991 86.0065C189.213 80.2594 185.607 74.7611 181.927 69.1573V69.1422ZM181.776 58.6435C181.776 58.7868 181.746 59.3147 181.738 59.458C181.723 59.6843 181.716 59.903 181.678 60.1444C181.678 60.167 181.67 60.1896 181.663 60.2122C181.361 62.3995 180.381 63.9607 178.819 64.8205C178.533 64.994 178.224 65.1222 177.884 65.2278C177.002 65.5295 175.999 65.6803 174.867 65.6502C171.813 65.5521 170.093 65.4842 170.093 65.4842V52.8812C172.899 52.8058 175.682 52.4966 178.314 53.7109C180.66 54.7894 181.851 56.3808 181.776 59.0432C181.776 59.0507 181.776 58.651 181.776 58.6585V58.6435Z" fill="white"></path>
+</svg><h1 id="hTitle">Report notes</h1></div>
+      
+    </div>
+    <p id="hSub">Jot down what you've noticed about your student. Short notes and half sentences are perfect. The report is written from your words, and you'll read and approve every line before it goes anywhere.</p>
+  </div>
+</header>
+
+<style>
+main{padding:28px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+label.lb{display:block;font-weight:700;margin:0 0 6px}
+.hint{color:var(--soft);font-size:16px;margin:0 0 8px}
+input[type=text],select,textarea{width:100%;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+textarea{min-height:120px;resize:vertical}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:8px 0 22px}
+.role{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:16px;min-height:44px}
+.role b{display:block;font-family:Lexend,sans-serif;font-size:19px}
+.role span{color:var(--soft);font-size:15px}
+.role[aria-pressed=true]{border-color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep);background:light-dark(#e6f0f3,#1b3540)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:22px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:10px 18px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.big{background:var(--sun);color:#1b1b1b;border:0;border-radius:14px;padding:14px 26px;font-weight:700;font-size:19px;min-height:52px}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:14px;padding:12px 22px;min-height:52px;font-weight:700}
+.err{color:#c0392b;font-weight:700;margin:10px 0 0}
+.reassure{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:26px}
+.reassure div{border-top:3px solid var(--sun);padding-top:10px;font-size:16px;color:var(--soft)}
+.reassure b{display:block;color:var(--ink);font-size:17px}
+.privacy{margin-top:26px;border:2px solid var(--deep);border-radius:16px;padding:18px 22px;background:light-dark(#eef5f7,#13303a)}
+.privacy h3{font-size:20px;margin-bottom:8px}
+.privacy ul{margin:0;padding-left:20px}
+.privacy li{margin:6px 0;font-size:16px}
+</style>
+<main>
+<div class="wrap">
+
+  <section id="start">
+    <div class="privacy" style="margin:0 0 22px">
+      <h3>🔒 Your notes are private</h3>
+      <ul>
+        <li><b>They stay on this computer while you work.</b> This page doesn't upload or store your answers anywhere online, and nobody can see them through a link or a website.</li>
+        <li><b>They leave only when you choose to send them</b>, as an email from your own account to <b>david@conformer.com</b>. Nothing is sent anywhere else.</li>
+        <li><b>From there, the notes are used only to draft this student's report.</b> The draft is prepared with the help of an AI writing assistant (Claude), and comes back to you to review and correct before anything is final.</li>
+        <li>A copy of what you send stays in your own Sent folder, like any email.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="font-size:26px;margin-bottom:14px">Let's get started</h2>
+      <label class="lb">Who are you?</label>
+      <div class="roles" id="roles"></div>
+      <div id="subjWrap" class="hide" style="margin-bottom:22px">
+        <label class="lb" for="subject">Which class do you teach this student?</label>
+        <select id="subject"><option>Science</option><option>Music</option><option>Art</option><option>Social Studies</option><option>Other</option></select>
+      </div>
+      <div class="row2">
+        <div>
+          <label class="lb" for="student">Student's name</label>
+          <input type="text" id="student" placeholder="First and last name" autocomplete="off">
+        </div>
+        <div>
+          <label class="lb">Which report?</label>
+          <div class="seg" id="reportSeg">
+            <button type="button" data-v="Mid-Year" aria-pressed="true">Mid-Year</button>
+            <button type="button" data-v="End-of-Year" aria-pressed="false">End-of-Year</button>
+          </div>
+        </div>
+      </div>
+      <button class="big" id="go" type="button">Start my notes</button>
+      <p class="err hide" id="startErr"></p>
+    </div>
+    <div class="reassure">
+      <div><b>No writing needed</b>Bullets, fragments and quick phrases are all fine.</div>
+      <div><b>Saves as you go</b>Stop any time and pick up where you left off on this computer.</div>
+      <div><b>Prefer to talk?</b>Use your computer's dictation: Windows+H on a PC, Fn twice on a Mac, or the keyboard mic on an iPad.</div>
+      <div><b>You stay in charge</b>Nothing goes in a report unless you said it and approved it.</div>
+    </div>
+  </section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.who{font-weight:700}
+.status{font-size:15px;color:var(--soft)}
+.status.ok{color:var(--ok)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.steps{font-size:15px;color:var(--soft);margin-bottom:18px}
+.sec h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}
+.sec .intro{color:var(--soft);margin:0 0 20px;max-width:65ch}
+.eoy{background:light-dark(#fff4dc,#3a2f12);border-left:5px solid var(--sun);padding:10px 14px;border-radius:8px;margin:0 0 20px;font-size:16px}
+.q{margin-bottom:24px}
+.tawrap{position:relative}
+.tawrap textarea{padding-right:64px}
+.mic{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;border:0;background:var(--deep);color:#fff;display:grid;place-items:center}
+.mic.on{background:#c0392b;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #c0392b33}}
+.partial{font-style:italic;color:var(--soft);font-size:16px;min-height:0}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.tip{font-size:15px;color:var(--soft);margin:-8px 0 18px}
+</style>
+  <section id="form" class="hide">
+    <div class="top">
+      <div><div class="who" id="who"></div><button type="button" id="newBtn" style="background:none;border:0;padding:6px 0;min-height:44px;color:var(--deep);text-decoration:underline;font-size:16px">← Switch student or start over</button></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="steps" id="steps"></div>
+    <div class="sec card" id="sec"></div>
+    <div class="nav">
+      <button class="ghost" id="back" type="button">← Back</button>
+      <button class="big" id="next" type="button">Next →</button>
+    </div>
+  </section>
+
+<style>
+.grid{display:grid;gap:10px;margin:0 0 26px}
+.gi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gi .t{font-weight:700;margin-bottom:8px}
+.gi .t small{font-weight:400;color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;min-height:44px;font-size:15px;text-align:left}
+.opts button b{font-family:Lexend,sans-serif;margin-right:4px}
+.opts button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.key{font-size:15px;color:var(--soft);margin:0 0 12px}
+.lv{width:100%;border-collapse:collapse;margin:0 0 26px;font-size:16px}
+.lv th,.lv td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+.lv select,.lv input{font-size:16px;padding:8px}
+</style>
+
+<style>
+.rev h3{font-size:20px;margin:22px 0 8px}
+.rev p{margin:0 0 10px;white-space:pre-wrap}
+.rev .qq{font-weight:700;font-size:16px;color:var(--soft);margin:0}
+.rev .empty{color:var(--soft);font-style:italic}
+.done{text-align:center;padding:30px 10px}
+.done h2{font-size:32px;margin-bottom:10px}
+</style>
+
+<style>
+#team h2{font-size:28px;margin-bottom:6px}
+.tl{display:grid;gap:12px;margin-top:18px}
+.ts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ts h3{font-size:21px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{border-radius:999px;padding:4px 12px;font-size:15px;border:2px solid var(--line)}
+.chip.done{border-color:var(--ok);color:var(--ok);font-weight:700}
+.ts button{min-height:44px}
+</style>
+  
+</div>
+</main>
+
+<script>
+{
+const RATE=[["A","Does it on their own, everywhere"],["I","Does it on their own in the lesson"],["C","Needs a hint or reminder"],["E","Needs me to show or tell each step"],["NA","Not taught yet"]];
+const GRADES=["","K","1st","2nd","3rd","4th","5th","6th","7th","8th"];
+const ta=(id,q,hint)=>({id,q,hint});
+const R={
+ teacher:{name:"Head teacher",desc:"Classroom, academics, routines",secs:[
+  {t:"The basics",i:"A few facts for the introduction.",qs:[ta("enrolled","At GBS since (month and year)","e.g., November 2025"),ta("services","Services this student receives","e.g., speech-language, OT, counseling"),ta("loves","What does this student love, or light up about?","e.g., City School trips, singing, being first to answer"),ta("gains","The 2–3 biggest steps forward this term","e.g., uses her locker on her own; cries less after feedback")]},
+  {t:"School routines and behavior",i:"Tap a rating for each, then add a moment or two.",grid:"routines",qs:[ta("r1","How do they handle the daily routine and schedule changes? A moment that shows it?","e.g., checks the schedule all day, says 'Yay! I have girls' group today'"),ta("r2","How do they take feedback? Anything they say? (Their exact words are gold.)","e.g., now says 'It happens' but still apologizes")]},
+  {t:"Approaches to learning",i:"Tap a rating for each, then add a moment or two.",grid:"approaches",qs:[ta("a1","How do they join in at CPR and in whole-group lessons? What helps them answer?","e.g., hand up first at share-out; needs a heads-up before being asked"),ta("a2","A moment of problem solving or reflecting this term","e.g., two kids wanted to go first; she suggested taking turns")]},
+  {t:"Adaptive living skills",i:"Tap a rating for each, then fill in what you know (the OT can add more).",grid:"adaptive",qs:[ta("d1","Address and phone: what do they know, and what's still missing?","e.g., knows mom's number and street; not zip code"),ta("d2","Dressing, shoelaces, handwashing, lunch: where are they, and what help do they need?","e.g., first knot alone, needs help with loops; lunch is pre-cut"),ta("d3","City School: what have they done, and how independently?","e.g., made a sandwich, used the microwave with the picture steps")]},
+  {t:"Literacy",i:"Pick grade levels and group sizes, then add notes.",levels:["Reading/Decoding","Encoding","Listening Comprehension","Reading Comprehension","Writing"],lvId:"lit",qs:[ta("l1","Latest PAF test scores","Single-word reading %, spelling %, red words %, sentence dictation"),ta("l2","Current book. What can they answer on their own, and what needs help?","e.g., Dragons of Wellington; who/what/where on own, how/why with pictures"),ta("l3","Writing: what can they do on their own? One real example of a mistake or a win","e.g., writes 4–5 sentences; put London in a sentence about NYC boroughs"),ta("l4","Handwriting, and any supports or strategies that help","e.g., ⅜-inch paper, highlighted margins, editing checklist")]},
+  {t:"Math",i:"Pick grade levels and group sizes, then add notes.",levels:["Number Sense/Computation","Problem Solving"],lvId:"math",qs:[ta("m1","Units this term, and what they do on their own","e.g., area and perimeter; fractions"),ta("m2","What do they still need tools for? One specific mistake pattern you see","e.g., writes 4/4 + 4/4 for ¼ + ¼; needs fraction tiles"),ta("m3","Word problems: one-step vs. two-step","e.g., solves one-step once she knows the operation; two-step needs an organizer"),ta("m4","How are they in math group? (Confidence, helping others, worries)","e.g., explains fractions to classmates; hesitant to use tools")]},
+  {t:"Social studies",i:"Just this student. The class description is written once for the whole class.",qs:[ta("s1","Something this student did, made, said or asked in social studies","e.g., brochure about Central Park; uses past/present/future words")]},
+  {t:"Wrapping up",i:"Last step.",qs:[ta("w1","Anything else the report should say?",""),ta("w2","Program recommendation for next year","e.g., 12-month program in a highly structured classroom with integrated therapy")]}
+ ]},
+ slp:{name:"Speech-language",desc:"Speech-language therapy",secs:[
+  {t:"Sessions",i:"How often you see this student.",qs:[ta("sess","Weekly sessions","e.g., 2 × 30 min individual, 1 × 30 min group of 3")]},
+  {t:"What you're working on",i:"Up to four focus areas. For each one: name the skill, give one session example (what you showed or asked, and what they said), say how much help they needed, and what's changed.",qs:[1,2,3,4].map(n=>ta("f"+n,"Focus area "+n,"e.g., Predictions: shown burnt cookies, asked 'What next?' She said 'He will throw them out.' Needed a cue to look at the smoke."))},
+  {t:"What helps",i:"Short phrases are fine.",qs:[ta("strat","Strategies that help this student communicate","e.g., visual referencing language ('I notice…'), Topic Target visual, extra processing time")]}
+ ]},
+ psych:{name:"School psychologist",desc:"Counseling and social-emotional",secs:[
+  {t:"Sessions",i:"How often you see this student.",qs:[ta("sess","Weekly sessions","e.g., 1 × 30 min individual, 1 × 30 min group of 4")]},
+  {t:"Feelings and coping",i:"",qs:[ta("p1","How do they name and share feelings? Which coping strategies do they use, on their own or with a prompt?","e.g., deep breathing, hugging a stuffie, positive self-talk"),ta("p2","A recent moment, and what they said","e.g., during a hard game said 'I got this!'")]},
+  {t:"Friends and social skills",i:"",qs:[ta("p3","How do they connect with peers? Favorite topics? What's hard?","e.g., initiates often, loves talking TV shows, sometimes interrupts"),ta("p4","Speaking up for themselves: any examples?","e.g., asks for a fidget; 'Can you come back to me?'")]},
+  {t:"Supports",i:"",qs:[ta("p5","Behavior supports needed","e.g., classroom-wide supports meet her needs")]}
+ ]},
+ ot:{name:"Occupational therapist",desc:"Motor skills and self-help",secs:[
+  {t:"Sessions",i:"How often you see this student.",qs:[ta("sess","Weekly sessions","e.g., 1 × 30 min individual")]},
+  {t:"Hands and fine motor",i:"",qs:[ta("o1","Hand strength and pencil grasp","e.g., right-handed, quadripod grasp, steadies paper"),ta("o2","Fine motor and handwriting (paper, sizing, shapes, cutting, drawing)","e.g., can copy shapes but struggles with diamonds and 3D shapes")]},
+  {t:"Typing and self-help",i:"",qs:[ta("o3","Typing: words per minute, accuracy, how they type","e.g., 12 wpm, 98%, pointer fingers only"),ta("o4","Self-help: fasteners, zippers, shoelaces, utensils","e.g., snaps after a demo; zippers and buttons still hand-over-hand")]},
+  {t:"Strength and movement",i:"",qs:[ta("o5","Gross motor and sensory: any numbers you have","e.g., jumps 39 in, 19 squats, plank 32 sec, rock wall with cues"),ta("o6","Supports you use","e.g., modified exercises, demonstrations")]}
+ ]},
+ special:{name:"Specials teacher",desc:"Science, music, art, social studies",secs:[
+  {t:"This student",i:"Just a few lines about this student.",qs:[ta("x1","What did this student do, make, say or ask this term?","e.g., asked insightful questions; purple sphere monument sculpture"),ta("x2","How do they take part, and what helps them?","e.g., hands-on demos helped her see chemical vs. physical change"),ta("x3","A project, performance or moment you'd want parents to know about","e.g., role in Lion King Jr.")]},
+  {t:"Class description (once per class)",i:"Skip this if you've already written it for another student in this class.",qs:[ta("x4","What did the whole class study or do this term?","Units, projects, trips, performances")]}
+ ]}
+};
+const GRIDS={
+ routines:["Follows the classroom/individual schedule","Adapts to changes in their schedule","Transitions between activities","Follows lunchtime routines and responsibilities","Follows routines and expectations during outdoor time","Keeps track of and cares for personal belongings","Uses classroom materials safely","Works cooperatively with adults","Is receptive to adult feedback","Works cooperatively in small peer groups","Raises hand to answer or request help","Sits with the group with expected behaviors"],
+ approaches:["Participates during discussions","Makes choices during open-ended activities","Finds and uses materials to follow through on an idea","Makes decisions about what activity or materials to work with","Uses at least two different strategies to solve a problem","Willingly engages in new experiences and activities","Maintains focus on a task","Seeks assistance when the next step seems unclear","Completes work in allotted time","Reflects on their experiences"],
+ adaptive:["Identifies full name","Identifies home mailing address","Identifies phone number","Takes shoes and socks on and off","Ties shoelaces","Puts on outdoor gear (jacket, hats, gloves)","Uses the bathroom appropriately in school","Washes hands properly","Remains in proximity to school staff in public","Opens and closes food containers","Uses utensils to feed oneself","Uses utensils to cut food"]
+};
+
+const SEND_TO="david@conformer.com";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const LS="gbsNotes:";
+let S={role:"",subject:"Science",student:"",report:"Mid-Year",step:0,answers:{},ratings:{},levels:{},status:"draft",view:"start"};
+let saveT=null;
+
+function secs(){return [...R[S.role].secs,{t:"Review and send",review:1}]}
+function key(){return slug(S.student)+"--"+S.report+"--"+S.role+(S.role==="special"?"-"+slug(S.subject):"")}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+
+/* start screen */
+$("roles").innerHTML=Object.entries(R).map(([k,r])=>`<button type="button" class="role" data-r="${k}" aria-pressed="false"><b>${r.name}</b><span>${r.desc}</span></button>`).join("");
+function paintStart(){
+  document.querySelectorAll(".role").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===S.role));
+  document.querySelectorAll("#reportSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.report));
+  $("subjWrap").classList.toggle("hide",S.role!=="special");
+  $("student").value=S.student;$("subject").value=S.subject;
+}
+function remember(){lsSet(LS+"last",{role:S.role,subject:S.subject,student:S.student,report:S.report,step:S.step,view:S.view})}
+$("roles").addEventListener("click",e=>{const b=e.target.closest(".role");if(b){S.role=b.dataset.r;paintStart();remember()}});
+$("reportSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){S.report=b.dataset.v;paintStart();remember()}});
+$("student").addEventListener("input",e=>{S.student=e.target.value;remember()});
+$("subject").addEventListener("change",e=>{S.subject=e.target.value;remember()});
+$("go").addEventListener("click",()=>{
+  const er=$("startErr");
+  if(!S.role){er.textContent="Please choose who you are.";er.classList.remove("hide");return}
+  if(S.student.trim().split(/\s+/).length<2){er.textContent="Please enter the student's first and last name.";er.classList.remove("hide");return}
+  er.classList.add("hide");
+  S.step=0;openNotes();
+});
+function openNotes(){
+  const d=lsGet(LS+key());
+  if(d){S.answers=d.answers||{};S.ratings=d.ratings||{};S.levels=d.levels||{};S.status=d.status||"draft";setStatus("Welcome back. Your earlier notes are loaded.",1)}
+  else{S.answers={};S.ratings={};S.levels={};S.status="draft";setStatus("Saves automatically on this computer.")}
+  show("form");render();
+}
+function show(v){S.view=v;["start","form"].forEach(x=>$(x).classList.toggle("hide",x!==v));window.scrollTo(0,0);remember()}
+
+/* save */
+function setStatus(t,ok){const s=$("status");s.textContent=t;s.classList.toggle("ok",!!ok)}
+function queueSave(){clearTimeout(saveT);saveT=setTimeout(()=>{
+  const ok=lsSet(LS+key(),{student:S.student.trim(),report:S.report,role:S.role,subject:S.subject,answers:S.answers,ratings:S.ratings,levels:S.levels,status:S.status,updated:Date.now()});
+  setStatus(ok?"Saved on this computer ✓":"This browser can't save. Please finish in one sitting.",ok);
+},500)}
+
+/* form */
+function render(){
+  const list=secs(),sc=list[S.step];
+  $("who").textContent=`${R[S.role].name}${S.role==="special"?" · "+S.subject:""} · ${S.student.trim()} · ${S.report}`;
+  $("progBar").style.width=((S.step+1)/list.length*100)+"%";
+  $("steps").textContent=`Step ${S.step+1} of ${list.length}: ${sc.t}`;
+  $("back").style.visibility=S.step?"visible":"hidden";
+  $("next").classList.toggle("hide",!!sc.review);
+  const el=$("sec");
+  if(sc.review){el.innerHTML=reviewHTML();return}
+  const eoy=S.report==="End-of-Year"?`<p class="eoy">End-of-year report: focus on <b>what's changed since the mid-year report</b>. What moved, what's mastered, and what's still a work in progress.</p>`:"";
+  let h=`<h2>${esc(sc.t)}</h2>${sc.i?`<p class="intro">${esc(sc.i)}</p>`:""}${eoy}`;
+  if(sc.grid){
+    h+=`<p class="key">Not sure? Pick your best guess. You can change it later.</p><div class="grid">`+GRIDS[sc.grid].map((it,n)=>{const id=sc.grid+n,v=S.ratings[id];return `<div class="gi"><div class="t">${esc(it)}</div><div class="opts" role="group" aria-label="${esc(it)}">${RATE.map(([c,l])=>`<button type="button" data-g="${id}" data-v="${c}" aria-pressed="${v===c}"><b>${c}</b>${l}</button>`).join("")}</div></div>`}).join("")+`</div>`;
+  }
+  if(sc.levels){
+    h+=`<table class="lv"><thead><tr><th>Area</th><th>Grade level</th><th>Group size</th></tr></thead><tbody>`+sc.levels.map((a,n)=>{const g=sc.lvId+"g"+n,z=sc.lvId+"z"+n;return `<tr><td>${a}</td><td><select id="${g}" data-l="${g}">${GRADES.map(x=>`<option ${S.levels[g]===x?"selected":""} value="${x}">${x||"Choose"}</option>`).join("")}</select></td><td><input type="text" id="${z}" data-l="${z}" value="${esc(S.levels[z]||"")}" placeholder="e.g., 4:1"></td></tr>`}).join("")+`</tbody></table>`;
+  }
+  if(!sc.grid)h+=`<p class="tip">Tip: to talk instead of type, click in a box and use your computer's dictation: Windows+H on a PC, press Fn twice on a Mac, or tap the keyboard microphone on an iPad or phone.</p>`;
+  h+=sc.qs.map(q=>`<div class="q"><label class="lb" for="q_${q.id}">${esc(q.q)}</label>${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}<textarea id="q_${q.id}" data-q="${q.id}">${esc(S.answers[q.id]||"")}</textarea></div>`).join("");
+  el.innerHTML=h;
+}
+$("sec").addEventListener("click",e=>{
+  const g=e.target.closest("[data-g]");
+  if(g){S.ratings[g.dataset.g]=g.dataset.v;g.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===g));queueSave();return}
+  if(e.target.id==="gmailBtn")gmail();
+  if(e.target.id==="sendBtn")send();
+  if(e.target.id==="copyBtn")copy(plain(),e.target);
+  if(e.target.id==="dlBtn")download();
+});
+$("sec").addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.q){S.answers[t.dataset.q]=t.value;queueSave()}
+  if(t.dataset.l){S.levels[t.dataset.l]=t.value;queueSave()}
+});
+$("sec").addEventListener("change",e=>{const t=e.target;if(t.dataset.l){S.levels[t.dataset.l]=t.value;queueSave()}});
+$("newBtn").addEventListener("click",()=>{S.student="";S.step=0;paintStart();show("start")});
+$("back").addEventListener("click",()=>{if(S.step){S.step--;render();window.scrollTo(0,0);remember()}});
+$("next").addEventListener("click",()=>{S.step++;render();window.scrollTo(0,0);remember()});
+
+function reviewHTML(){
+  let h=`<h2>Review and send</h2><p class="intro">Here's everything you entered. Use Back to change anything. When it looks right, tap <b>Send with Gmail</b>. Gmail opens in a new tab with everything filled in, so just press Send.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px"><button type="button" class="big" id="gmailBtn">✉ Send with Gmail</button><button type="button" class="ghost" id="sendBtn">Use my email app</button><button type="button" class="ghost" id="copyBtn">Copy my notes</button><button type="button" class="ghost" id="dlBtn">Download my notes</button></div>
+  <p class="hint" id="sendMsg">Notes go to ${esc(SEND_TO)}.</p><div class="rev">`;
+  R[S.role].secs.forEach(sc=>{
+    h+=`<h3>${esc(sc.t)}</h3>`;
+    if(sc.grid){const n=GRIDS[sc.grid].filter((_,i)=>S.ratings[sc.grid+i]).length;h+=`<p>${n} of ${GRIDS[sc.grid].length} skills rated</p>`}
+    sc.qs.forEach(q=>{const a=(S.answers[q.id]||"").trim();h+=`<p class="qq">${esc(q.q)}</p>${a?`<p>${esc(a)}</p>`:`<p class="empty">Left blank. That's okay if you have nothing to add.</p>`}`});
+  });
+  return h+`</div>`;
+}
+
+/* export */
+function plain(){
+  const r=R[S.role];
+  let t=`=== GBS REPORT NOTES ===\nRole: ${r.name}${S.role==="special"?" ("+S.subject+")":""}\nStudent: ${S.student.trim()}\nReport: ${S.report}\n`;
+  r.secs.forEach(sc=>{
+    t+=`\n## ${sc.t}\n`;
+    if(sc.levels)sc.levels.forEach((a,n)=>{const g=S.levels[sc.lvId+"g"+n],z=S.levels[sc.lvId+"z"+n];if(g||z)t+=`${a}: grade ${g||"?"}, group ${z||"?"}\n`});
+    if(sc.grid)GRIDS[sc.grid].forEach((it,n)=>{const v=S.ratings[sc.grid+n];if(v)t+=`[${v}] ${it}\n`});
+    sc.qs.forEach(q=>{const a=(S.answers[q.id]||"").trim();if(a)t+=`- ${q.q}\n  ${a.replace(/\n/g,"\n  ")}\n`});
+  });
+  return t+"\n=== END ===\n";
+}
+function subject(){return `Report notes - ${S.student.trim()} - ${S.report} - ${R[S.role].name}${S.role==="special"?" ("+S.subject+")":""}`}
+async function gmail(){
+  S.status="sent";queueSave();
+  const text=plain(),su=encodeURIComponent(subject());
+  let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(e){}
+  const full=encodeURIComponent(text),fits=full.length<6000;
+  const body=fits?full:encodeURIComponent("[Press Ctrl+V (or Cmd+V on a Mac) here to paste your notes]\n");
+  const url=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SEND_TO)}&su=${su}&body=${body}`;
+  const w=window.open(url,"_blank");
+  $("sendMsg").innerHTML=(fits?`Gmail should open in a new tab with your notes filled in. Just press <b>Send</b>.`:`Gmail should open in a new tab. Your notes are long, so ${copied?"they've been copied for you: click in the message and press <b>Ctrl+V</b> (or <b>Cmd+V</b> on a Mac), then <b>Send</b>.":"tap <b>Copy my notes</b>, then click in the message, paste, and press <b>Send</b>."}`)+(w?"":` If no tab opened, <a href="${url}" target="_blank" rel="noopener">click here to open Gmail</a>.`);
+}
+function send(){
+  S.status="sent";queueSave();
+  const url=`mailto:${SEND_TO}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(plain())}`;
+  $("sendMsg").innerHTML=`Your email program should be opening now. If nothing happens, or the message looks cut off, tap <b>Copy my notes</b>, start a new email to <b>${esc(SEND_TO)}</b>, and paste.`;
+  window.location.href=url;
+}
+async function copy(text,btn){
+  try{await navigator.clipboard.writeText(text);btn.textContent="Copied ✓"}
+  catch(e){btn.textContent="Couldn't copy. Use Download instead."}
+}
+function download(){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([plain()],{type:"text/plain"}));
+  a.download=subject().replace(/[^\w .-]+/g,"").replace(/\s+/g,"_")+".txt";
+  document.body.appendChild(a);a.click();a.remove();
+  $("sendMsg").innerHTML=`Saved to your Downloads folder. You can attach it to an email to <b>${esc(SEND_TO)}</b>.`;
+}
+
+/* resume where they left off */
+const last=lsGet(LS+"last");
+if(last){S={...S,...last};paintStart();if(last.view==="form"&&S.role&&S.student){const st=last.step||0;openNotes();S.step=Math.min(st,secs().length-1);render()}}
+else paintStart();
+}
+</script>
+</body>
+</html>
